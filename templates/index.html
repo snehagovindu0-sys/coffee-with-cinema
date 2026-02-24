@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee-with-Cinema | M Tech Minds Hackathon</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        .hackathon-banner {
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            padding: 15px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 18px;
+        }
+
+        .container {
+            margin: 40px auto;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 36px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #ccc;
+            font-weight: normal;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            resize: none;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            background: #ff512f;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #dd2476;
+        }
+
+        .output-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            text-align: left;
+            white-space: pre-wrap;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 15px;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hackathon Banner -->
+    <div class="hackathon-banner">
+        🚀 MTechMinds AI Film Lab 🎬🤖
+    </div>
+
+    <div class="container">
+        <h1>Coffee-with-Cinema</h1>
+        <h3>AI Powered Screenplay Generator</h3>
+
+        <form method="POST">
+            <textarea name="idea" placeholder="Enter your film idea here..."></textarea>
+            <br>
+            <button type="submit">Generate Screenplay</button>
+        </form>
+
+        {% if content %}
+        <div class="output-box">
+            {{ content }}
+        </div>
+
+        <form action="/download" method="POST">
+            <input type="hidden" name="content" value="{{ content }}">
+            <button type="submit">Download PDF</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <footer>
+         MTechMinds Hackathon 2026 | Transforming Stories into Production Intelligence
+    </footer>
+
+</body>
+</html>
